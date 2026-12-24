@@ -1,0 +1,19 @@
+{
+ "series": "Zuzu & Jugnu - The Magical Meadow (season 1)",
+ "youtube_account_id": "258528",
+ "note": "status: planned -> made (mp4 pushed to videos/) -> uploaded. Always upload the lowest-numbered 'made' episode first.",
+ "episodes": [
+  {"n":1,"title":"Welcome to the Magical Meadow","status":"made","file":"videos/zuzu-jugnu-episode-1.mp4","youtube_url":null,
+   "yt_title":"Welcome to the Magical Meadow | Zuzu and Jugnu Ep 1 | 3D Cartoon for Kids",
+   "yt_description":"Meet Zuzu the baby markhor and Jugnu the little firefly! Say \"Hello, flowers!\" and watch the Magical Meadow wake up. A gentle 3D cartoon for toddlers and preschoolers, ages 2 to 6. Next episode: The Lost Baby Bunny. #Shorts #KidsCartoon #ZuzuAndJugnu"},
+  {"n":2,"title":"The Lost Baby Bunny","status":"planned","brief":"New character: a white baby bunny (ears already seen in Ep 1). The bunny cannot find Mama. Zuzu and Jugnu stay with her, call out together, and Mama's ears appear behind the hill. Teaches: kindness, asking for help. Give the bunny a short original name and keep it for the whole series."},
+  {"n":3,"title":"Let's Count the Stars!","status":"planned","brief":"Night-time meadow. Jugnu lights the stars one by one. Count 1 to 10 slowly with pauses for the child."},
+  {"n":4,"title":"The Rainbow Adventure","status":"planned","brief":"After soft rain a rainbow is missing its colours; friends find red, orange, yellow, green, blue, purple in the meadow."},
+  {"n":5,"title":"Where Did the Little Duck Go?","status":"planned","brief":"New character: a yellow duckling playing hide and seek. Teaches: behind, under, inside."},
+  {"n":6,"title":"The Magical Forest","status":"planned","brief":"Friendly forest, never dark or scary. Meet 3 animals by their sounds: owl, squirrel, deer."},
+  {"n":7,"title":"The Missing Birthday Cake","status":"planned","brief":"The bunny's birthday cake is missing; a trail of crumbs shows the duckling had moved it to keep it safe. Teamwork, no blame."},
+  {"n":8,"title":"The Mystery of the Singing River","status":"planned","brief":"The river makes music; friends find that stones, reeds and drops each make a sound and play a song together."},
+  {"n":9,"title":"The Great Balloon Adventure","status":"planned","brief":"Balloons in shapes: circle, square, triangle, star, heart, each a colour."},
+  {"n":10,"title":"The Big Friendship Celebration","status":"planned","brief":"Everyone returns for a party: Zuzu, Jugnu, bunny, duckling, forest friends. Recap counting, colours, shapes. Warm goodbye."}
+ ]
+}

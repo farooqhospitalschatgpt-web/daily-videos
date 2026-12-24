@@ -1,0 +1,12 @@
+m/
+au/
+tab.npz
+*.wav
+__pycache__/
+t?.mp4
+s?.mp4
+tl.json
+l.txt
+sheet.jpg
+chk.jpg
+done.txt.bak

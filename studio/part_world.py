@@ -1,0 +1,6 @@
+W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;t=W.node_tree;bgn=next(q for q in t.nodes if q.type=='BACKGROUND');tc=t.nodes.new('ShaderNodeTexCoord');sx=t.nodes.new('ShaderNodeSeparateXYZ');r=t.nodes.new('ShaderNodeValToRGB');t.links.new(tc.outputs['Generated'],sx.inputs[0]);t.links.new(sx.outputs[2],r.inputs[0]);t.links.new(r.outputs[0],bgn.inputs[0]);e=r.color_ramp.elements;e[0].position=0;e[0].color=lin('ffe3b0');e[1].position=1;e[1].color=lin('2f7f9c')
+for p,q in((.1,'e9dcc0'),(.2,'9ccbd0'),(.36,'5aa6b8')):
+    k=e.new(p);k.color=lin(q)
+bgn.inputs[1].default_value=.85
+cn=t.nodes.new('ShaderNodeTexNoise');cn.inputs['Scale'].default_value=4.2;cn.inputs['Detail'].default_value=9;cn.inputs['Roughness'].default_value=.52;mp=t.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1,1,1.9);mp.inputs['Location'].default_value=(.35,.2,.1);t.links.new(tc.outputs['Generated'],mp.inputs[0]);t.links.new(mp.outputs[0],cn.inputs['Vector'])
+cr=t.nodes.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.50;cr.color_ramp.elements[0].color=(0,0,0,1);cr.color_ramp.elements[1].position=.60;t.links.new(cn.outputs[0],cr.inputs[0]);cm=t.nodes.new('ShaderNodeMix');cm.data_type='RGBA';cm.inputs[7].default_value=(1.5,1.28,1.02,1);t.links.new(cr.outputs[0],cm.inputs[0]);t.links.new(r.outputs[0],cm.inputs[6]);t.links.new(cm.outputs[2],bgn.inputs[0])
