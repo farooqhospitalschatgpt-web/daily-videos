@@ -30,3 +30,6 @@ Run long renders in the background and wait with calls under 10 minutes. Never w
 - No unsafe behaviour a child could copy (water without an adult, climbing, eating wild plants, going off alone). A lost character stays put and asks for help.
 - No request to subscribe, comment or buy.
 - If the finished video fails a check and cannot be fixed, do not upload it.
+
+## Upload queue
+Upload in episode order, using progress.json. Once no older episode is waiting, also upload the episode you just made if the connector still allows an upload today. On Windsor's free plan the limit is 1 YouTube upload per day (resets at midnight Pacific Time), so finished episodes may wait as "made". Keep making episodes, but if 6 or more are waiting, make no new one: upload what is allowed and tell Farooq.
