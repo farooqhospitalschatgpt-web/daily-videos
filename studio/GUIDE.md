@@ -1,6 +1,6 @@
 # Zuzu & Jugnu studio guide
 
-Vertical 1080x1920, 30 fps, 40-60 s, English, ages 2-6. Read this fully before making an episode.
+Vertical 1080x1920, 30 fps, 60 s (58-60 s), simple international English. Read this fully before making a video. Farooq's channel is called Cartoon Kid.
 
 ## Characters (never change their look)
 - **Zuzu**: baby markhor, brown fur, spiral horns, red scarf with yellow dots. Cheerful, curious, hops.
@@ -16,20 +16,62 @@ Vertical 1080x1920, 30 fps, 40-60 s, English, ages 2-6. Read this fully before m
 6. `python3 check.py file.mp4`: jumps must be empty and the transcript must match the script. Look at 12+ frames.
 
 ## Render cost on this 2-core machine without a GPU
-One furry sprite about 35 s, a head turn set (7 angles x 7 states) about 15 min, a non-furry sprite about 12 s, a full background layer 40-100 s. For a new talking character use 3 angles (-16, 0, 16) and fewer states. For night, colour-grade the existing layers darker and bluer instead of re-rendering. Keep all new rendering for one episode under about 40 minutes.
+One furry sprite about 35 s, a head turn set (7 angles x 7 states) about 15 min, a non-furry sprite about 12 s, a full background layer 40-100 s. For a new talking character use 3 angles (-16, 0, 16) and fewer states. For night, colour-grade the existing layers darker and bluer instead of re-rendering. Keep all new rendering for one episode under about 60 minutes.
 Run long renders in the background and wait with calls under 10 minutes. Never wait with `pgrep -f name` inside a shell whose own command line contains that name: it matches itself.
 
 ## Quality rules
 - Smooth easing everywhere (`io`, `back`); no value may jump between frames.
 - Nothing important hidden behind another character or under text. Keep text above y=600 and keep the bottom 300 px and right 120 px free of anything essential.
 - Reuse the meadow, but vary the camera, light, props and story so that episodes are not copies of each other.
-- End by naming the next episode.
+- In Season 1, end by naming the next episode.
 
 ## Safety rules for young children
 - Gentle only: no fear, danger, violence, insults, medicine, brands, real people or existing characters, songs or melodies.
 - No unsafe behaviour a child could copy (water without an adult, climbing, eating wild plants, going off alone). A lost character stays put and asks for help.
-- No request to subscribe, comment or buy.
+- Characters never ask children to subscribe, comment, share or buy. One calm line for parents may go in the description.
 - If the finished video fails a check and cannot be fixed, do not upload it.
 
-## Upload queue
-Upload in episode order, using progress.json. Once no older episode is waiting, also upload the episode you just made if the connector still allows an upload today. On Windsor's free plan the limit is 1 YouTube upload per day (resets at midnight Pacific Time), so finished episodes may wait as "made". Keep making episodes, but if 6 or more are waiting, make no new one: upload what is allowed and tell Farooq.
+# Farooq's channel rules (sent 25 December 2026)
+
+## A. Season 1 first
+Finish Farooq's own 10-part Zuzu & Jugnu plan in order (progress.json), ages 2-6, using every rule below. Each episode must also teach one clear, true fact or skill.
+
+## B. After Episode 10: topic Shorts, ages 4-12 and families
+Mix: 60% educational, 25% funny, 15% moral or motivational; shift the mix only when real channel data supports it.
+Weekly shape, as examples and not fixed titles: Mon science, Tue animals, Wed space, Thu human body, Fri comedy, Sat general knowledge, Sun moral story.
+Zuzu and Jugnu stay the main hosts. Add original regulars slowly, about one a week, and reuse them: baby panda, funny robot, clever rabbit, friendly dinosaur, kitten, elephant. Their look, voice, colours and personality are written in this guide when first made and never change. They must not resemble any existing character.
+
+**Choosing a topic.** Search the web for current children's and family Shorts topics, Google Trends and popular learning questions. Look at our own results. List 3-5 candidates and score each out of 100: audience interest 25, sharing potential 20, retention potential 20, educational value 15, originality 10, visual entertainment 10. Take the highest that is safe and affordable to render. Scores are estimates: say so. Never invent a trend figure; if there is no evidence, write "no data". Never copy another creator's script, title, design or format.
+
+## C. 60-second structure
+- 0-3 s: a strong picture or surprising question. No slow title card at the start; put the title small or later.
+- 3-10 s: characters and curiosity. 10-25 s: story and discovery. 25-40 s: explain the idea simply. 40-55 s: surprising true fact or happy reveal. 55-60 s: repeat the lesson, then a natural ending or seamless loop.
+Honest hooks only: the video must answer what it asks.
+
+## D. Facts
+Check every factual line against two reliable sources (NASA, NOAA, museums, universities, Britannica, WHO, CDC) before recording the voice. Save claims and links in studio/facts/epNN.md. Drop any claim that cannot be confirmed. Health topics stay general, with no medical advice.
+
+## E. Captions
+Burn in short, large, readable captions for every spoken line (2-5 words at a time, word-timed to the voice, dark outline), placed around y=1430-1560 and never over a face. Names are spelled Zuzu and Jugnu.
+
+## F. SEO
+Title under 100 characters, main keyword first, true to the video; save three alternatives as yt_title_alternatives. Description without emojis: natural keyword-rich first sentence, what children learn, one line for parents, that the cartoon is made with computer animation and computer-generated voices, and 3-5 relevant hashtags. 5-10 relevant tags. No keyword stuffing. Category 1 for stories, 27 (Education) for topic Shorts.
+Cover: export a bright 1080x1920 JPEG under 2 MB to covers/ and set it with youtube_update_video_thumbnail; if YouTube refuses, carry on. Playlist: if a fitting playlist exists, add the video with youtube_add_video_to_playlist. The connector cannot create playlists or set language or the altered-content label. A clearly animated cartoon normally does not need that label; if a video ever looks realistic, do not publish it until Farooq has set the label.
+
+## G. Publishing at 11:00 PM Pakistan time
+1. Check the plan with get_current_user. Free or trial: 1 upload a day, reset at midnight Pacific Time. Never look for a way around the limit and never buy a plan.
+2. Check the channel's recent videos through the connector so that nothing is posted twice.
+3. Upload the lowest-numbered "made" video as private with publish_at 23:00 Asia/Karachi the same day (for example 2026-12-26T23:00:00+05:00), made_for_kids true. If it is already 22:50 or later, upload it as public instead. Set status "scheduled" or "uploaded", save the link and push.
+4. At the start of each run, check that the previous "scheduled" video is public. If so, mark it "uploaded". If not, report it.
+5. After an unclear or timed-out upload, look at the channel before trying again. Retry a clear temporary error twice at most.
+6. Keep one finished video in reserve. On the free plan, make a new one only if fewer than two are waiting after today's upload.
+
+## H. Learning from results
+Each evening read, where the connector has it: views, average view duration, percentage viewed, subscribers gained, likes, shares, countries and traffic sources, for 7, 14 and 30 days. Very small numbers prove nothing: say "too early" below about 500 views a video. Report the numbers to Farooq in the run's message. This repo is public, so write only the lesson here ("shorter openings held viewers better"), never the channel's figures.
+Every Sunday, add a short review and the next seven topic ideas to studio/ideas.md.
+
+## I. Do not publish if
+the video fails check.py, a fact is unconfirmed, a scene could frighten or endanger a child, anything resembles someone else's work, or the file is not the full 58-60 seconds with sound. Fix it, or hold it and tell Farooq. Never buy or fake views, likes or subscribers. Viral results are never promised.
+
+## J. Report after each run
+Title, topic, length, main keywords, publishing date and time, YouTube link, upload and public status, estimated topic score, technical issues, how the previous video is doing, how many videos are waiting, and anything Farooq must do. Claim only what was checked.

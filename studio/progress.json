@@ -1,7 +1,7 @@
 {
  "series": "Zuzu & Jugnu - The Magical Meadow (season 1)",
  "youtube_account_id": "258528",
- "note": "status: planned -> made (mp4 pushed to videos/) -> uploaded. Always upload the lowest-numbered 'made' episode first.",
+ "note": "status: planned -> made (mp4 in videos/) -> scheduled (on YouTube, private until 11 pm) -> uploaded (checked public). Publish in order.",
  "episodes": [
   {
    "n": 1,
@@ -66,5 +66,6 @@
    "status": "planned",
    "brief": "Everyone returns for a party: Zuzu, Jugnu, bunny, duckling, forest friends. Recap counting, colours, shapes. Warm goodbye."
   }
- ]
+ ],
+ "after_season_1": "Topic Shorts chosen by research, see GUIDE.md part B. Add them here as entries with n continuing from 11."
 }
