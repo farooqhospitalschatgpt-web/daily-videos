@@ -1,6 +1,6 @@
 # Zuzu & Jugnu studio guide
 
-Vertical 1080x1920, 30 fps, 60 s (58-60 s), simple international English. Read this fully before making a video. Farooq's channel is called Cartoon Kid.
+Vertical 1080x1920, 30 fps, 60 s (58-60 s), simple international English. Read this fully before making a video. Farooq's channel is called ZUZU & JUGNU (@ZUZUJUGNU).
 
 ## Characters (never change their look)
 - **Zuzu**: baby markhor, brown fur, spiral horns, red scarf with yellow dots. Cheerful, curious, hops.
@@ -56,7 +56,7 @@ Burn in short, large, readable captions for every spoken line (2-5 words at a ti
 
 ## F. SEO
 Title under 100 characters, main keyword first, true to the video; save three alternatives as yt_title_alternatives. Description without emojis: natural keyword-rich first sentence, what children learn, one line for parents, that the cartoon is made with computer animation and computer-generated voices, and 3-5 relevant hashtags. 5-10 relevant tags. No keyword stuffing. Category 1 for stories, 27 (Education) for topic Shorts.
-Cover: export a bright 1080x1920 JPEG under 2 MB to covers/ and set it with youtube_update_video_thumbnail; if YouTube refuses, carry on. Playlist: if a fitting playlist exists, add the video with youtube_add_video_to_playlist. The connector cannot create playlists or set language or the altered-content label. A clearly animated cartoon normally does not need that label; if a video ever looks realistic, do not publish it until Farooq has set the label.
+Cover: export a bright 1080x1920 JPEG under 2 MB to covers/ and set it with youtube_update_video_thumbnail; if YouTube refuses, carry on. Playlist: add every Zuzu & Jugnu episode, once it is uploaded, to "Zuzu and Jugnu Full Episodes" (playlist id PLOIRr_97p0_A, plays oldest first). For other videos, if a fitting playlist exists, add the video with youtube_add_video_to_playlist. The connector cannot create playlists or set language or the altered-content label. A clearly animated cartoon normally does not need that label; if a video ever looks realistic, do not publish it until Farooq has set the label.
 
 ## G. Publishing at 11:00 PM Pakistan time
 1. Check the plan with get_current_user. Free or trial: 1 upload a day, reset at midnight Pacific Time. Never look for a way around the limit and never buy a plan.
