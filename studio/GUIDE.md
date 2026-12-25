@@ -5,6 +5,8 @@ Vertical 1080x1920, 30 fps, 60 s (58-60 s), simple international English. Read t
 ## Characters (never change their look)
 - **Zuzu**: baby markhor, brown fur, spiral horns, red scarf with yellow dots. Cheerful, curious, hops.
 - **Jugnu**: blue-purple firefly, green eyes, glowing tail. Clever, calm, kind.
+- **Pashmi** (from Ep 2): baby bunny, white fur with one peach patch around her left eye (right side of the picture), blue eyes, pink nose, two small teeth, teal neckerchief with cream dots. Shy, sweet, brave. Voice sid 3, pitch 1.42, speed .72; write "Pashmee" for the voice tool.
+- **Mama Bunny** (from Ep 2): brown fur, cream face, brown eyes, lashes, pink flower by her ear, plum neckerchief. Warm and calm. Voice sid 8, pitch 1.06, speed .86.
 - Voices (Kokoro v0.19): Zuzu sid 4, pitch 1.2, speed .79. Jugnu sid 7, pitch 1.36, speed .73. Spell names "Zoozoo" and "Joognoo" for the voice tool only. New characters: other sids (1, 3, 8) with their own pitch.
 
 ## How an episode is made
@@ -14,6 +16,11 @@ Vertical 1080x1920, 30 fps, 60 s (58-60 s), simple international English. Read t
 4. `epNN.py` (copy ep01.py): timing, camera keys, poses, props, text. `python3 epNN.py build` (makes tab.npz, then tl.json for the sound), `python3 mix.py x`, `python3 epNN.py still sheet.jpg "t1,t2,..."` and LOOK at the sheet, then render both halves in parallel: `python3 epNN.py r 0 & python3 epNN.py r 1; wait` (about 4 min).
 5. Join: concat s0.mp4 and s1.mp4 with `-c:v copy`, add mix.wav with `loudnorm=I=-15:TP=-1.5`, `-movflags +faststart`. The file must stay under 100 MB.
 6. `python3 check.py file.mp4`: jumps must be empty and the transcript must match the script. Look at 12+ frames.
+
+### Faster way, from Episode 2 on
+Copy `lines02.py` (script), `voice02.py`, `ep02.py` and `cover02.py`; `eng.py` holds everything shared: `CAST=('pa','ma')` loads the bunnies, `bunny()`, `zuzu()`, `jugnu()`, `keyp()` (eased keys), `hop()`, `heart`, word-timed captions with a soft change, and `run()`. Import only the bunnies an episode needs (memory). Then: `python3 epNN.py build`, `python3 mix.py x`, `python3 epNN.py still sheet.jpg "t1,ST[3]+.5,..."`, look, render both halves, `sh join.sh ../videos/file.mp4`, `python3 check.py`. `bunny.py` builds both bunnies (about 4 min each) and is the pattern for new furry characters.
+In tl.json `bpm`, `tr` (key), `lead` (instrument) and `gain` make the music differ between episodes.
+Whisper often mishears the names and lines said by two voices at once; every other word must match.
 
 ## Render cost on this 2-core machine without a GPU
 One furry sprite about 35 s, a head turn set (7 angles x 7 states) about 15 min, a non-furry sprite about 12 s, a full background layer 40-100 s. For a new talking character use 3 angles (-16, 0, 16) and fewer states. For night, colour-grade the existing layers darker and bluer instead of re-rendering. Keep all new rendering for one episode under about 60 minutes.
@@ -59,7 +66,7 @@ Title under 100 characters, main keyword first, true to the video; save three al
 Cover: export a bright 1080x1920 JPEG under 2 MB to covers/ and set it with youtube_update_video_thumbnail; if YouTube refuses, carry on. Playlist: add every Zuzu & Jugnu episode, once it is uploaded, to "Zuzu and Jugnu Full Episodes" (playlist id PLOIRr_97p0_A, plays oldest first). For other videos, if a fitting playlist exists, add the video with youtube_add_video_to_playlist. The connector cannot create playlists or set language or the altered-content label. A clearly animated cartoon normally does not need that label; if a video ever looks realistic, do not publish it until Farooq has set the label.
 
 ## G. Publishing at 11:00 PM Pakistan time
-1. Check the plan with get_current_user. Free or trial: 1 upload a day, reset at midnight Pacific Time. Never look for a way around the limit and never buy a plan.
+1. Check the plan with get_current_user. Free or trial: 1 upload a day, reset at midnight Pacific Time. That is 13:00 in Pakistan (12:00 in the American summer), so a video uploaded after midnight and before 13:00 Pakistan time uses up the previous evening's upload. On this plan the 3 am run normally has no upload left, so it prepares videos and the evening run uploads. Never look for a way around the limit and never buy a plan.
 2. Check the channel's recent videos through the connector so that nothing is posted twice.
 3. Upload the lowest-numbered "made" video as private with publish_at 23:00 Asia/Karachi the same day (for example 2026-12-26T23:00:00+05:00), made_for_kids true. If it is already 22:50 or later, upload it as public instead. Set status "scheduled" or "uploaded", save the link and push.
 4. At the start of each run, check that the previous "scheduled" video is public. If so, mark it "uploaded". If not, report it.

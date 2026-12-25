@@ -2,11 +2,11 @@ import numpy as np,soundfile as sf,json,tinysoundfont as T,math
 R=44100;tl=json.load(open('tl.json'));DUR=tl['dur'];ST=tl['st'];n=int(DUR*R)
 v=np.zeros(n)
 for i,s in enumerate(ST):
-    a=sf.read(f'au/{i}.wav')[0];p=int(s*R);v[p:p+len(a)]+=a[:n-p]*.8
+    a=sf.read(f'au/{i}.wav')[0]*tl.get('gain',{}).get(str(i),1);p=int(s*R);v[p:p+len(a)]+=a[:n-p]*.8
 class M:
     def __init__(s):
         s.ev=[]
-    def note(s,t,ch,k,vel,d):s.ev+=[(t,1,ch,k,vel),(t+d,0,ch,k,0)]
+    def note(s,t,ch,k,vel,d):k+=getattr(s,'tr',0);s.ev+=[(t,1,ch,k,vel),(t+d,0,ch,k,0)]
 def render(ev,progs):
     sy=T.Synth(samplerate=R);sid=sy.sfload('/usr/share/sounds/sf2/TimGM6mb.sf2')
     for ch,p in progs.items():sy.program_select(ch,sid,0,p)
@@ -17,7 +17,7 @@ def render(ev,progs):
         if e[1]==1:sy.noteon(e[2],e[3],e[4])
         elif e[1]==0:sy.noteoff(e[2],e[3])
     return np.concatenate(out)[:n]
-m=M();B=60/104;bar=4*B
+TR=tl.get('tr',0);LEAD=tl.get('lead',73);m=M();B=60/tl.get('bpm',104);bar=4*B;m.tr=TR
 ch=[(60,64,67),(65,69,72),(67,71,74),(60,64,67),(57,60,64),(65,69,72),(67,71,74),(60,64,67)]
 mel=[[(0,76,1),(1,79,.5),(1.5,81,.5),(2,79,1.5)],[(0,77,1),(1,81,1),(2,84,2)],[(0,83,.5),(.5,81,.5),(1,79,1),(2,74,1.5)],[(0,76,1),(1,72,1),(2,76,2)],[(0,72,.5),(.5,76,.5),(1,81,1),(2,79,2)],[(0,77,1),(1,76,.5),(1.5,74,.5),(2,72,1.5)],[(0,74,1),(1,79,1),(2,83,2)],[(0,84,2.5)]]
 t0=0;my0,my1=tl['mystery'];k=0
@@ -34,7 +34,7 @@ while t0<DUR-2.2:
             m.note(t0+a*B,2,q,62,d*B);m.note(t0+a*B,3,q+12,40,d*B)
     t0+=bar;k+=1
 for i,q in enumerate((60,64,67,72,76,79,84)):m.note(t0+i*.05,2,q,64,1.8);m.note(t0,0,q-12,50,1.8)
-mus=render(m.ev,{0:48,1:45,2:73,3:10,4:44,5:32})
+mus=render(m.ev,{0:48,1:45,2:LEAD,3:10,4:44,5:32})
 fx=M()
 for e in tl['fx']:
     t,k=e
