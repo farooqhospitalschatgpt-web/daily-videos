@@ -48,8 +48,33 @@
   {
    "n": 3,
    "title": "Let's Count the Stars!",
-   "status": "planned",
-   "brief": "Night-time meadow. Jugnu lights the stars one by one. Count 1 to 10 slowly with pauses for the child."
+   "status": "made",
+   "brief": "Night-time meadow. Jugnu lights the stars one by one. Count 1 to 10 slowly with pauses for the child.",
+   "file": "videos/zuzu-jugnu-episode-3.mp4",
+   "cover": "covers/zuzu-jugnu-episode-3.jpg",
+   "made": "2026-12-26",
+   "length_seconds": 59.0,
+   "yt_title": "Count the Stars 1 to 10 | Zuzu and Jugnu Ep 3 | 3D Cartoon for Kids",
+   "yt_title_alternatives": [
+    "Counting 1 to 10 for Kids | Let's Count the Stars! | Zuzu and Jugnu Ep 3",
+    "Is the Sun a Star? | Count to 10 with Zuzu and Jugnu Ep 3",
+    "Let's Count the Stars! | Learn Numbers 1-10 | 3D Cartoon for Kids"
+   ],
+   "yt_description": "Count the stars from 1 to 10 in this gentle 3D cartoon for kids. Night falls over the Magical Meadow, and Zuzu the baby markhor, Jugnu the firefly and Pashmi the bunny count each star as it appears, with time for your child to say every number.\n\nChildren practise counting from 1 to 10. They also learn that stars look tiny because they are very far away, and that our Sun is a star too, the closest one to us.\n\nFor parents: made for ages 2 to 6. Please remind children never to look straight at the Sun. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: The Rainbow Adventure.\n\n#Shorts #KidsCartoon #Counting #ZuzuAndJugnu",
+   "yt_tags": [
+    "counting 1 to 10",
+    "count the stars",
+    "numbers for kids",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "the Sun is a star",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep03.md"
   },
   {
    "n": 4,

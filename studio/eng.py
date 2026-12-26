@@ -20,7 +20,9 @@ def morph(A,B,k):
     d=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);a,b=g(A),g(B);f=d.calc(a,b,None);r=d.calc(b,a,None);h,w=a.shape;X,Y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32));out=[]
     f=cv2.GaussianBlur(f,(0,0),5);r=cv2.GaussianBlur(r,(0,0),5)
     for t in k:
-        p=cv2.remap(A,X-t*f[...,0],Y-t*f[...,1],cv2.INTER_LINEAR,borderValue=(0,0,0,0));q=cv2.remap(B,X-(1-t)*r[...,0],Y-(1-t)*r[...,1],cv2.INTER_LINEAR,borderValue=(0,0,0,0));out.append(p*(1-t)+q*t)
+        p=cv2.remap(A,X-t*f[...,0],Y-t*f[...,1],cv2.INTER_LINEAR,borderValue=(0,0,0,0));q=cv2.remap(B,X-(1-t)*r[...,0],Y-(1-t)*r[...,1],cv2.INTER_LINEAR,borderValue=(0,0,0,0));o=p*(1-t)+q*t
+        # close see-through patches that the flow leaves inside the outline
+        E=cv2.erode((o[...,3]>50).astype(np.uint8),np.ones((3,3),np.uint8),iterations=6,borderValue=0)>0;k_=cv2.GaussianBlur(E.astype(np.float32),(0,0),2)[...,None];full=o*(255/np.maximum(o[...,3:],50));o=o*(1-k_)+np.minimum(full,255)*k_;out.append(o)
     return out
 def feather(h,w,x0,x1,y0,y1,f=16):
     m=np.zeros((h,w),np.float32);m[max(0,int(y0)+f):int(y1)-f,max(0,int(x0)+f):int(x1)-f]=1;return cv2.GaussianBlur(m,(0,0),f*.42)[...,None]
@@ -68,12 +70,14 @@ def load():
     BG={k:u('b_'+k) for k in('sky','mt','pines','ground','near','fg')};BG['sky']=cv2.resize(BG['sky'],None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
     # soften the seam of the near-meadow strip
     BGS={k:cv2.GaussianBlur(v,(0,0),7) for k,v in BG.items()}
+TINT=None   # (b,g,r) multiplier for everything drawn with over(), for night, dusk and dawn
 def over(dst,spr,M):
     """warp premultiplied sprite with 2x3 M and composite in its bounding box"""
     h,w=spr.shape[:2];p=M@np.array([[0,w,0,w],[0,0,h,h],[1,1,1,1]],float);x0,y0=np.floor(p.min(1)).astype(int)-1;x1,y1=np.ceil(p.max(1)).astype(int)+2
     x0,y0,x1,y1=max(0,x0),max(0,y0),min(W,x1),min(H,y1)
     if x1<=x0 or y1<=y0:return
     m=M.copy();m[0,2]-=x0;m[1,2]-=y0;s=cv2.warpAffine(spr,m,(x1-x0,y1-y0),flags=cv2.INTER_LINEAR,borderValue=(0,0,0,0))
+    if TINT is not None:s=cv2.multiply(s,tuple(TINT)+(1.,))
     a=cv2.cvtColor(255-s[...,3],cv2.COLOR_GRAY2BGR);r=dst[y0:y1,x0:x1];r[:]=cv2.add(cv2.multiply(r,a,scale=1/255),s[...,:3])
 def add(dst,img,a=1):cv2.add(dst,cv2.convertScaleAbs(img,alpha=a),dst)
 def A(px,py,sx,sy,rot,ox,oy):
@@ -249,9 +253,9 @@ def capdraw(im,t):
     for a,b,l in CP:
         if a<=t<b+.17:   # soft change, so no caption jumps
             q=io((t-a)/.2)*(1-io((t-b)/.17));k=.94+.06*eo((t-a)/.25);l=l if q>.99 else cv2.convertScaleAbs(l,alpha=q);over(im,l,A(540,CAPY-30,k,k,0,540,90))
-def finish(im,t,warm=(1,1,1)):
+def finish(im,t,warm=(1,1,1),leak=1):
     q=cv2.resize(im,(W//4,H//4),interpolation=cv2.INTER_AREA);b=cv2.GaussianBlur(cv2.subtract(q,(178,178,178,0)),(0,0),14);im=cv2.add(im,cv2.resize(cv2.convertScaleAbs(b,alpha=.55),(W,H)))
-    addspr(im,LEAK,1010,120,6.2,.34+.03*math.sin(t*.8));return cv2.multiply(im,cv2.multiply(VG,tuple(warm)+(1,)),scale=1/255)
+    addspr(im,LEAK,1010,120,6.2,leak*(.34+.03*math.sin(t*.8)));return cv2.multiply(im,cv2.multiply(VG,tuple(warm)+(1,)),scale=1/255)
 def run():
     global TX,CP
     m=sys.argv[1]

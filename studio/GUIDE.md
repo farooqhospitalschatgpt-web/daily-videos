@@ -20,6 +20,8 @@ Vertical 1080x1920, 30 fps, 60 s (58-60 s), simple international English. Read t
 ### Faster way, from Episode 2 on
 Copy `lines02.py` (script), `voice02.py`, `ep02.py` and `cover02.py`; `eng.py` holds everything shared: `CAST=('pa','ma')` loads the bunnies, `bunny()`, `zuzu()`, `jugnu()`, `keyp()` (eased keys), `hop()`, `heart`, word-timed captions with a soft change, and `run()`. Import only the bunnies an episode needs (memory). Then: `python3 epNN.py build`, `python3 mix.py x`, `python3 epNN.py still sheet.jpg "t1,ST[3]+.5,..."`, look, render both halves, `sh join.sh ../videos/file.mp4`, `python3 check.py`. `bunny.py` builds both bunnies (about 4 min each) and is the pattern for new furry characters.
 In tl.json `bpm`, `tr` (key), `lead` (instrument) and `gain` make the music differ between episodes.
+**Night, dusk and dawn (from Episode 3):** set the global `TINT=(b,g,r)` before drawing and back to None after; `finish(...,leak=0)` removes the warm sun leak. `ep03.py` has night and dusk skies, a rising Sun and a light timeline; `star.py` made `p_star` and `p_moon`.
+**Single words need care.** A word generated alone ("One!", "Six!") often gets a stray extra sound and can be heard as another word, even a rude one. After `voiceNN.py`, run `numvoice.py` (slow, over 10 minutes, run it in the background) or `six.py` to cut clean words, then `numcheck.py a b`. Every number must be heard correctly in the final transcript or in a clip of the final mix. For Episode 3 the order is voice03, numvoice, six.
 Whisper often mishears the names and lines said by two voices at once; every other word must match.
 
 ## Render cost on this 2-core machine without a GPU
