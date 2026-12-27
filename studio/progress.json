@@ -48,7 +48,9 @@
   {
    "n": 3,
    "title": "Let's Count the Stars!",
-   "status": "made",
+   "status": "scheduled",
+   "youtube_url": "https://www.youtube.com/watch?v=MBe1suYX5Vc",
+   "publish_at": "2026-12-27T23:00:00+05:00",
    "brief": "Night-time meadow. Jugnu lights the stars one by one. Count 1 to 10 slowly with pauses for the child.",
    "file": "videos/zuzu-jugnu-episode-3.mp4",
    "cover": "covers/zuzu-jugnu-episode-3.jpg",
