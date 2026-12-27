@@ -81,8 +81,33 @@
   {
    "n": 4,
    "title": "The Rainbow Adventure",
-   "status": "planned",
-   "brief": "After soft rain a rainbow is missing its colours; friends find red, orange, yellow, green, blue, purple in the meadow."
+   "status": "made",
+   "brief": "After soft rain a rainbow is missing its colours; friends find red, orange, yellow, green, blue, purple in the meadow.",
+   "file": "videos/zuzu-jugnu-episode-4.mp4",
+   "cover": "covers/zuzu-jugnu-episode-4.jpg",
+   "made": "2026-12-27",
+   "length_seconds": 59.0,
+   "yt_title": "Rainbow Colours for Kids | Zuzu and Jugnu Ep 4 | 3D Cartoon for Kids",
+   "yt_title_alternatives": [
+    "Who Has Something Red? | Learn Colours | Zuzu and Jugnu Ep 4",
+    "The Rainbow Lost Its Colours! | 3D Cartoon for Kids | Ep 4",
+    "Learn 6 Colours with a Rainbow | Zuzu and Jugnu Ep 4"
+   ],
+   "yt_description": "Learn rainbow colours in this gentle 3D cartoon for kids. The rainbow over the Magical Meadow has lost its colours! Zuzu the baby markhor, Jugnu the firefly and Pashmi the bunny look for something red, orange, yellow, green, blue and purple, with time for your child to answer.\n\nChildren practise six colour names. They also learn that a real rainbow needs sunshine and rain, and that you can look for one with the Sun behind you.\n\nFor parents: made for ages 2 to 6. After watching, you can look for the same six colours at home. Please remind children never to look straight at the Sun. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: Where Did the Little Duck Go?\n\n#Shorts #KidsCartoon #LearnColours #ZuzuAndJugnu",
+   "yt_tags": [
+    "rainbow colours",
+    "learn colours",
+    "colors for kids",
+    "rainbow for kids",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep04.md"
   },
   {
    "n": 5,

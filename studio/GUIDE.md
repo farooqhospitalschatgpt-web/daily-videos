@@ -22,6 +22,8 @@ Copy `lines02.py` (script), `voice02.py`, `ep02.py` and `cover02.py`; `eng.py` h
 In tl.json `bpm`, `tr` (key), `lead` (instrument) and `gain` make the music differ between episodes.
 **Night, dusk and dawn (from Episode 3):** set the global `TINT=(b,g,r)` before drawing and back to None after; `finish(...,leak=0)` removes the warm sun leak. `ep03.py` has night and dusk skies, a rising Sun and a light timeline; `star.py` made `p_star` and `p_moon`.
 **Single words need care.** A word generated alone ("One!", "Six!") often gets a stray extra sound and can be heard as another word, even a rude one. After `voiceNN.py`, run `numvoice.py` (slow, over 10 minutes, run it in the background) or `six.py` to cut clean words, then `numcheck.py a b`. Every number must be heard correctly in the final transcript or in a clip of the final mix. For Episode 3 the order is voice03, numvoice, six.
+**Rainbow, rain and colour props (Episode 4):** `ep04.py` has `bow()` (six bands that fill from the top), soft rain, `panel()` (a picture card for a simple fact) and a flying drop of colour. `rain.py` made p_carrot, p_leaf, p_wing + p_bfly (butterfly) and p_purple. Keep Jugnu below the big words at the top when the camera moves in.
+A line can also begin with a short stray sound (heard as an extra "As" or "It"): silence the first 90 ms, see the end of `voice04.py`. The voice tool blurs a line that has "me!" at the start, "To find" or "One more"; run `numcheck.py 0 18` before rendering and reword any line that is misheard. If check.py leaves out some lines, listen to that part again in shorter pieces.
 Whisper often mishears the names and lines said by two voices at once; every other word must match.
 
 ## Render cost on this 2-core machine without a GPU
