@@ -54,4 +54,6 @@ def rev(x,g=.22):
     return o
 mus/=np.abs(mus).max();f/=max(1e-6,np.abs(f).max())
 o=rev(mus)*.34*duck[:,None]+rev(f)*.26+rev(np.repeat(v[:,None],2,1),.10);tt=np.arange(n)/R
+if tl.get('amb'):   # soft nature sounds, see amb.py
+    from amb import ambience;o+=ambience(tl['amb'],n,R,v)
 o*=np.clip((DUR-tt)/1.0,0,1)[:,None];o*=.92/np.abs(o).max();sf.write('mix.wav',o,R)
