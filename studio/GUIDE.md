@@ -69,11 +69,11 @@ Burn in short, large, readable captions for every spoken line (2-5 words at a ti
 Title under 100 characters, main keyword first, true to the video; save three alternatives as yt_title_alternatives. Description without emojis: natural keyword-rich first sentence, what children learn, one line for parents, that the cartoon is made with computer animation and computer-generated voices, and 3-5 relevant hashtags. 5-10 relevant tags. No keyword stuffing. Category 1 for stories, 27 (Education) for topic Shorts.
 Cover: export a bright 1080x1920 JPEG under 2 MB to covers/ and set it with youtube_update_video_thumbnail; if YouTube refuses, carry on. Playlist: add every Zuzu & Jugnu episode, once it is uploaded, to "Zuzu and Jugnu Full Episodes" (playlist id PLOIRr_97p0_A, plays oldest first). For other videos, if a fitting playlist exists, add the video with youtube_add_video_to_playlist. The connector cannot create playlists or set language or the altered-content label. A clearly animated cartoon normally does not need that label; if a video ever looks realistic, do not publish it until Farooq has set the label.
 
-## G. Publishing at 11:00 PM Pakistan time
+## G. Publishing directly as public (Farooq's rule, 28 December 2026)
 1. Check the plan with get_current_user. Free or trial: 1 upload a day, reset at midnight Pacific Time. That is 13:00 in Pakistan (12:00 in the American summer), so a video uploaded after midnight and before 13:00 Pakistan time uses up the previous evening's upload. On this plan the 3 am run normally has no upload left, so it prepares videos and the evening run uploads. Never look for a way around the limit and never buy a plan.
 2. Check the channel's recent videos through the connector so that nothing is posted twice.
-3. Upload the lowest-numbered "made" video as private with publish_at 23:00 Asia/Karachi the same day (for example 2026-12-26T23:00:00+05:00), made_for_kids true. If it is already 22:50 or later, upload it as public instead. Set status "scheduled" or "uploaded", save the link and push.
-4. At the start of each run, check that the previous "scheduled" video is public. If so, mark it "uploaded". If not, report it.
+3. Upload the lowest-numbered "made" video with privacy_status public and made_for_kids true, and no publish_at: no private or scheduled step. All checks in part I come first, because it is live at once. Set status "uploaded" when the channel shows it as public, save the link and push.
+4. At the start of each run, check that the previous video is public. If not, report it.
 5. After an unclear or timed-out upload, look at the channel before trying again. Retry a clear temporary error twice at most.
 6. Keep one finished video in reserve. On the free plan, make a new one only if fewer than two are waiting after today's upload.
 
