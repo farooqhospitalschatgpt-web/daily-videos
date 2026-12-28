@@ -44,6 +44,11 @@ for e in tl['fx']:
     if k=='pop':fx.note(t,2,79+int(t*7)%8,80,.2)
     if k=='rustle':
         s=int(t*R);u=np.arange(int(.55*R))/R;z=np.random.default_rng(int(t*9)).normal(size=len(u));z=np.diff(z,prepend=0);z*=.10*np.abs(np.sin(u*38))*np.exp(-u*3.5);v[s:s+len(u)]+=0;tl.setdefault('_',[]).append((s,z))
+    if k=='quack':   # small round duckling quack, made from a buzz and three nasal resonances
+        d=.19;u=np.arange(int(d*R))/R;f0=430-150*(u/d)**1.3+40*np.sin(np.pi*u/d);ph=2*np.pi*np.cumsum(f0)/R;z=np.zeros(len(u))
+        for h in range(1,16):
+            fr=h*f0;z+=np.sin(h*ph)*(.9*np.exp(-((fr-1050)/330)**2)+.55*np.exp(-((fr-2300)/480)**2)+.25*np.exp(-((fr-420)/200)**2))
+        z*=np.clip(u/.014,0,1)*np.clip((d-u)/.07,0,1)**1.2*(1+.25*np.sin(2*np.pi*62*u));z*=.30/np.abs(z).max();tl.setdefault('_q',[]).append((int(t*R),z))
 f=render(fx.ev,{0:9,1:12,2:13})
 for s,z in tl.get('_',[]):f[s:s+len(z)]+=z[:,None]
 env=np.convolve(np.abs(v),np.ones(6615)/6615,'same');duck=1-.55*np.clip(env*11,0,1)
@@ -52,8 +57,10 @@ def rev(x,g=.22):
     for d,a in((.031,.5),(.047,.42),(.071,.34),(.109,.25),(.163,.17)):
         k=int(d*R);o[k:]+=g*a*x[:-k,::-1]
     return o
+qk=np.zeros(n)
+for s,z in tl.get('_q',[]):k_=min(len(z),n-s);qk[s:s+k_]+=z[:k_]
 mus/=np.abs(mus).max();f/=max(1e-6,np.abs(f).max())
-o=rev(mus)*.34*duck[:,None]+rev(f)*.26+rev(np.repeat(v[:,None],2,1),.10);tt=np.arange(n)/R
+o=rev(mus)*.34*duck[:,None]+rev(f)*.26+rev(np.repeat((v+qk)[:,None],2,1),.10);tt=np.arange(n)/R
 if tl.get('amb'):   # soft nature sounds, see amb.py
     from amb import ambience;o+=ambience(tl['amb'],n,R,v)
 o*=np.clip((DUR-tt)/1.0,0,1)[:,None];o*=.92/np.abs(o).max();sf.write('mix.wav',o,R)

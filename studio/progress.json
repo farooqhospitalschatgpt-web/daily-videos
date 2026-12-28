@@ -114,8 +114,33 @@
   {
    "n": 5,
    "title": "Where Did the Little Duck Go?",
-   "status": "planned",
-   "brief": "New character: a yellow duckling playing hide and seek. Teaches: behind, under, inside."
+   "status": "made",
+   "brief": "New character: a yellow duckling playing hide and seek. Teaches: behind, under, inside.",
+   "file": "videos/zuzu-jugnu-episode-5.mp4",
+   "cover": "covers/zuzu-jugnu-episode-5.jpg",
+   "made": "2026-12-28",
+   "length_seconds": 59.0,
+   "yt_title": "Behind, Under, Inside | Hide and Seek | Zuzu and Jugnu Ep 5 | 3D Cartoon",
+   "yt_title_alternatives": [
+    "Where Did the Little Duck Go? | Hide and Seek for Kids | Zuzu and Jugnu Ep 5",
+    "Hide and Seek with a Little Duck | Learn Behind, Under, Inside | Ep 5",
+    "Can You Find the Little Duck? | 3D Cartoon for Kids | Zuzu and Jugnu Ep 5"
+   ],
+   "yt_description": "Play hide and seek and learn behind, under and inside in this gentle 3D cartoon for kids. Laddu the little duck hides three times in the Magical Meadow. Can your child find him before Zuzu the baby markhor and Jugnu the firefly do?\n\nChildren practise three place words: behind the bush, under the umbrella, inside the basket. They also learn that ducks have webbed feet, which push the water like little paddles.\n\nFor parents: made for ages 2 to 6. You can play the same game at home with a toy and an open basket. Please remind children to hide only in open, safe places and to stay near a grown-up. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: The Magical Forest.\n\n#Shorts #KidsCartoon #HideAndSeek #ZuzuAndJugnu",
+   "yt_tags": [
+    "hide and seek for kids",
+    "behind under inside",
+    "prepositions for kids",
+    "duck cartoon",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep05.md"
   },
   {
    "n": 6,

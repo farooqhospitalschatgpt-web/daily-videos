@@ -28,7 +28,19 @@ def feather(h,w,x0,x1,y0,y1,f=16):
     m=np.zeros((h,w),np.float32);m[max(0,int(y0)+f):int(y1)-f,max(0,int(x0)+f):int(x1)-f]=1;return cv2.GaussianBlur(m,(0,0),f*.42)[...,None]
 SUB=6
 def _bun(res):
+    if 'du' in CAST:   # Laddu: head sprites 2.8 x 2.4 units, top at z=3.45
+        Y=[-16,0,16];w,h=728,624;base=[L_(f'du_h{a}_m0') for a in Y];st={'m0':base}
+        for k in('m1','m2','m3','e1','e2'):
+            o=[]
+            for a,b in zip(Y,base):
+                s=L_(f'du_h{a}_{k}');q=math.sin(math.radians(a))*260;cx=w/2+q*(1.035 if k[0]=='m' else .9);x,z0,z1=(.58,1.24,2.08) if k[0]=='m' else (.88,1.90,2.76);m=feather(h,w,cx-x*260,cx+x*260,(3.45-z1)*260,(3.45-z0)*260,10);o.append(b*(1-m)+s*m)
+            st[k]=o
+        for k,v in st.items():
+            seq=[]
+            for A_,B_ in zip(v,v[1:]):seq+=[A_]+morph(A_,B_,[i/8 for i in range(1,8)])
+            seq.append(v[-1]);res['du'+k]=np.clip(np.array(seq),0,255).astype(np.uint8)
     for p in CAST:
+        if p=='du':continue
         Y=[-16,0,16];w,h=728,572;base=[L_(f'{p}_h{a}_m0') for a in Y];st={'m0':base}
         for k in('m1','m2','m3','e1','e2'):
             o=[]
@@ -119,7 +131,7 @@ def zuzu(dst,cam,x,y,sc,t,n,yaw,wave,sq=0,roll=0,armup=0,look=0):
     ua=max(wave,armup);tg1,tg2=(w1,w2) if wave>=armup else (-1.7,.8)
     lim(.47,1.62,a1*(1-ua)+tg1*ua,a2*(1-ua)+tg2*ua,1)
     hr=roll+sway+.022*math.sin(t*2.1+1)+.03*o*math.sin(t*7);nod=5*o*math.sin(t*10)+3*math.sin(t*2.6)
-    s=table('z',yaw,0,o*.86,blink(t,.4))
+    s=table('z',yaw,0,o*.86,max(blink(t,.4),SHUT['Z']))
     # head sprite 960x768 centre z=3.05; pivot at neck z=2.0
     over(dst,s,mul(B,A(0,-1.98*240+nod-0*sq,1,1,hr,480,384+(3.05-1.98)*240)))
 def jugnu(dst,cam,x,y,sc,t,n,yaw,tilt,gl):
@@ -127,7 +139,7 @@ def jugnu(dst,cam,x,y,sc,t,n,yaw,tilt,gl):
     c=B@np.array([0,250,1]);z=math.hypot(*B[:,0]);addspr(dst,GW,c[0],c[1],2.6*z*(1+.5*gl),.42+.08*math.sin(t*4)+.28*gl)
     f=1.5+1.5*math.sin(t*2*pi*7.3);i=int(min(2.999,f));k=f-i;w=cv2.addWeighted(JW[i],1-k,JW[i+1],k,0);w2=cv2.addWeighted(w,.6,JW[int(min(3,round(3-f)))],.4,0)
     over(dst,w2,mul(B,A(0,0,1,1,0,506,299)))
-    over(dst,table('j',yaw,0,o*.95,blink(t,1.7,2.9)),mul(B,A(0,0,1,1,.03*math.sin(t*3),264,448+23)))
+    over(dst,table('j',yaw,0,o*.95,max(blink(t,1.7,2.9),SHUT['J'])),mul(B,A(0,0,1,1,.03*math.sin(t*3),264,448+23)))
     addspr(dst,GP,c[0],c[1],3.4*z,.20+.25*gl)
 # ---------- text
 def textlayer(items):
@@ -156,10 +168,10 @@ def yawmix(t,ks):
     return v
 LEAK=glowspr(128,(70,130,190))
 RN=random.Random(11);PT=[(RN.random(),RN.random(),RN.random(),RN.random()) for _ in range(46)]
-ENV={}
+ENV={};SHUT={'Z':0,'J':0}   # SHUT: 1 = eyes kept closed (hide and seek)
 def envs():
     """mouth openness for each speaker, from L, ST, D, N"""
-    for q in 'ZJPM':
+    for q in 'ZJPMD':
         e=np.zeros(N+10)
         for i,(w,_) in enumerate(L):
             if w[0]!=q:continue
@@ -169,7 +181,7 @@ def envs():
                 if -1470<s<len(a):e[n]=max(e[n],min(1,a[max(0,s):s+1800].mean()*6.0))
         ENV[q]=np.convolve(np.pad(e,1,mode='edge'),[.22,.56,.22],'valid')
 TB={'z':(24,8,6,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.665),'j':(36,12,6,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.508)}
-for q in CAST:TB[q]=(16,16,8,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.632)
+for q in CAST:TB[q]=(16,16,8,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.604 if q=='du' else .632)
 def table(p,yaw,mx,m,bl):
     lim,step,sub,lv,ct=TB[p];u=(max(-lim,min(lim,yaw))+lim)/step*sub;i=int(u);f=u-i;n=len(T_[p+'m0'])
     def y(k):
@@ -192,6 +204,13 @@ def bunny(dst,cam,p,x,y,sc,t,n,yaw,aL=.25,aR=.25,sq=0,roll=0,eL=0,eR=0,tL=.15,tR
         else:s=ea(e)
         over(dst,s,mul(HH,A((f*.40*math.cos(math.radians(yaw))+sh)*U,-(2.70-1.35)*U,1,1,f*(ti+.03*math.sin(t*2.2+f+ph)),156,1.70*U)))
     over(dst,table(p,yaw,0,o*.9,max(blink(t,ph,3.7),smile)),mul(HH,A(0,(1.35-2.15)*U,1,1,0,364,286)))
+def duck(dst,cam,x,y,sc,t,n,yaw,aL=.2,aR=.2,sq=0,roll=0,smile=0,low=0,ph=.9):
+    """Laddu. x,y feet; aL/aR wing angles outwards (0 down, 2.4 up); low 0..1 crouches"""
+    o=ENV['D'][n];br=.012*math.sin(t*3.1+ph);U=260;B=mul(cam,A(x,y,sc*(1+sq*.6-br+.06*low),sc*(1-sq+br-.5*low),0,0,0))
+    over(dst,SPR['du_body'],mul(B,A(0,0,1,1,0,234,1.85*U)))
+    for f,a in((-1,aL),(1,aR)):over(dst,SPR['du_arm'],mul(mul(B,A(f*.46*U,-1.22*U,f,1,0,0,0)),A(0,0,1,1,-a-.05*math.sin(t*2.9+ph),104,(1.45-1.18)*U)))
+    HH=mul(B,A(0,-1.38*U+5*o*math.sin(t*11)+3*math.sin(t*2.9+ph),1,1,roll+.022*math.sin(t*1.9+ph),0,0))
+    over(dst,table('du',yaw,0,o*.95,max(blink(t,ph,3.5),smile)),mul(HH,A(0,(1.38-2.25)*U,1,1,0,364,312)))
 def keyp(t,K,j=1):
     """eased value(s) from keys (time, v1, v2, ...)"""
     if t<=K[0][0]:return list(K[0][1:])
