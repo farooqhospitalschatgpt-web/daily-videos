@@ -27,20 +27,25 @@ def morph(A,B,k):
 def feather(h,w,x0,x1,y0,y1,f=16):
     m=np.zeros((h,w),np.float32);m[max(0,int(y0)+f):int(y1)-f,max(0,int(x0)+f):int(x1)-f]=1;return cv2.GaussianBlur(m,(0,0),f*.42)[...,None]
 SUB=6
+FR={'du':'D','ow':'O','sq':'S','fw':'B'}   # sprites -> speaker letter: Laddu, Noori (owl), Pista (squirrel), Boondi (baby deer)
 def _bun(res):
-    if 'du' in CAST:   # Laddu: head sprites 2.8 x 2.4 units, top at z=3.45
-        Y=[-16,0,16];w,h=728,624;base=[L_(f'du_h{a}_m0') for a in Y];st={'m0':base}
+    if 'ow' in CAST:   # Noori's head turning to the back, 0..180 degrees in steps of 2.5
+        v=[L_('ow_h0_m0')]+[L_(f'ow_t{a}') for a in range(15,181,15)];seq=[]
+        for A_,B_ in zip(v,v[1:]):seq+=[A_]+morph(A_,B_,[i/6 for i in range(1,6)])
+        res['owturn']=np.clip(np.array(seq+[v[-1]]),0,255).astype(np.uint8)
+    for p in [q for q in CAST if q in FR]:   # Laddu and the forest friends: head sprites 2.8 x 2.4 units, top at z=3.45
+        Y=[-16,0,16];w,h=728,624;base=[L_(f'{p}_h{a}_m0') for a in Y];st={'m0':base}
         for k in('m1','m2','m3','e1','e2'):
             o=[]
             for a,b in zip(Y,base):
-                s=L_(f'du_h{a}_{k}');q=math.sin(math.radians(a))*260;cx=w/2+q*(1.035 if k[0]=='m' else .9);x,z0,z1=(.58,1.24,2.08) if k[0]=='m' else (.88,1.90,2.76);m=feather(h,w,cx-x*260,cx+x*260,(3.45-z1)*260,(3.45-z0)*260,10);o.append(b*(1-m)+s*m)
+                s=L_(f'{p}_h{a}_{k}');q=math.sin(math.radians(a))*260;cx=w/2+q*(1.035 if k[0]=='m' else .9);x,z0,z1=(.58,1.24,2.08) if k[0]=='m' else (.88,1.90,2.76);m=feather(h,w,cx-x*260,cx+x*260,(3.45-z1)*260,(3.45-z0)*260,10);o.append(b*(1-m)+s*m)
             st[k]=o
         for k,v in st.items():
             seq=[]
             for A_,B_ in zip(v,v[1:]):seq+=[A_]+morph(A_,B_,[i/8 for i in range(1,8)])
-            seq.append(v[-1]);res['du'+k]=np.clip(np.array(seq),0,255).astype(np.uint8)
+            seq.append(v[-1]);res[p+k]=np.clip(np.array(seq),0,255).astype(np.uint8)
     for p in CAST:
-        if p=='du':continue
+        if p in FR:continue
         Y=[-16,0,16];w,h=728,572;base=[L_(f'{p}_h{a}_m0') for a in Y];st={'m0':base}
         for k in('m1','m2','m3','e1','e2'):
             o=[]
@@ -78,7 +83,7 @@ def load():
     global SPR,T_,BG,BD,UPA,FOA,JW,FL,BUSH,EARS,BGS
     z=np.load('tab.npz');T_={k:z[k] for k in z.files};u=lambda f:np.clip(L_(f),0,255).astype(np.uint8)
     BD=u('z_body');UPA=u('z_up');FOA=u('z_fo');JW=[u(f'jw_{i}') for i in range(4)];FL=[u(f'p_f{i}') for i in range(6)];BUSH=u('p_bush');EARS=u('p_ears')
-    SPR={p+q:u(p+q) for p in CAST for q in('_body','_arm')}
+    SPR={p+q:u(p+q) for p in CAST for q in('_body','_arm')+(('_tail',) if p=='sq' else ())}
     BG={k:u('b_'+k) for k in('sky','mt','pines','ground','near','fg')};BG['sky']=cv2.resize(BG['sky'],None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
     # soften the seam of the near-meadow strip
     BGS={k:cv2.GaussianBlur(v,(0,0),7) for k,v in BG.items()}
@@ -171,7 +176,7 @@ RN=random.Random(11);PT=[(RN.random(),RN.random(),RN.random(),RN.random()) for _
 ENV={};SHUT={'Z':0,'J':0}   # SHUT: 1 = eyes kept closed (hide and seek)
 def envs():
     """mouth openness for each speaker, from L, ST, D, N"""
-    for q in 'ZJPMD':
+    for q in 'ZJPMDOSB':
         e=np.zeros(N+10)
         for i,(w,_) in enumerate(L):
             if w[0]!=q:continue
@@ -181,7 +186,7 @@ def envs():
                 if -1470<s<len(a):e[n]=max(e[n],min(1,a[max(0,s):s+1800].mean()*6.0))
         ENV[q]=np.convolve(np.pad(e,1,mode='edge'),[.22,.56,.22],'valid')
 TB={'z':(24,8,6,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.665),'j':(36,12,6,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.508)}
-for q in CAST:TB[q]=(16,16,8,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.604 if q=='du' else .632)
+for q in CAST:TB[q]=(16,16,8,[('m0',0),('m1',.22),('m2',.5),('m3',.8)],.604 if q in FR else .632)
 def table(p,yaw,mx,m,bl):
     lim,step,sub,lv,ct=TB[p];u=(max(-lim,min(lim,yaw))+lim)/step*sub;i=int(u);f=u-i;n=len(T_[p+'m0'])
     def y(k):
@@ -211,6 +216,17 @@ def duck(dst,cam,x,y,sc,t,n,yaw,aL=.2,aR=.2,sq=0,roll=0,smile=0,low=0,ph=.9):
     for f,a in((-1,aL),(1,aR)):over(dst,SPR['du_arm'],mul(mul(B,A(f*.46*U,-1.22*U,f,1,0,0,0)),A(0,0,1,1,-a-.05*math.sin(t*2.9+ph),104,(1.45-1.18)*U)))
     HH=mul(B,A(0,-1.38*U+5*o*math.sin(t*11)+3*math.sin(t*2.9+ph),1,1,roll+.022*math.sin(t*1.9+ph),0,0))
     over(dst,table('du',yaw,0,o*.95,max(blink(t,ph,3.5),smile)),mul(HH,A(0,(1.38-2.25)*U,1,1,0,364,312)))
+def friend(dst,cam,p,x,y,sc,t,n,yaw,aL=.2,aR=.2,sq=0,roll=0,smile=0,low=0,ph=.9,turn=0,tail=0):
+    """Forest friends: p = ow (Noori), sq (Pista), fw (Boondi). As duck(); turn 0..180 = Noori's head turning to the back; tail = extra tail angle for Pista"""
+    o=ENV[FR[p]][n];br=.012*math.sin(t*2.8+ph);U=260;B=mul(cam,A(x,y,sc*(1+sq*.6-br+.06*low),sc*(1-sq+br-.5*low),0,0,0));sx=dict(ow=.50,sq=.43,fw=.42)[p]
+    if p=='sq':over(dst,SPR['sq_tail'],mul(B,A(.26*U,-.22*U,1,1,.05*math.sin(t*2.3+ph)+tail,130,650)))
+    over(dst,SPR[p+'_body'],mul(B,A(0,0,1,1,0,234,1.85*U)))
+    for f,a in((-1,aL),(1,aR)):over(dst,SPR[p+'_arm'],mul(mul(B,A(f*sx*U,-1.22*U,f,1,0,0,0)),A(0,0,1,1,-a-.04*math.sin(t*2.7+ph),104,(1.45-1.18)*U)))
+    HH=mul(B,A(0,-1.38*U+5*o*math.sin(t*11)+3*math.sin(t*2.8+ph),1,1,roll+.018*math.sin(t*1.8+ph),0,0))
+    if turn>.5:
+        T=T_['owturn'];u=min(180,turn)/2.5;i=int(u);k=u-i;s=T[i] if k<.02 or i+1>=len(T) else cv2.addWeighted(T[i],1-k,T[i+1],k,0)
+    else:s=table(p,yaw,0,o*.95,max(blink(t,ph,3.6),smile))
+    over(dst,s,mul(HH,A(0,(1.38-2.25)*U,1,1,0,364,312)))
 def keyp(t,K,j=1):
     """eased value(s) from keys (time, v1, v2, ...)"""
     if t<=K[0][0]:return list(K[0][1:])

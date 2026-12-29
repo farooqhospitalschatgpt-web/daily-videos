@@ -147,8 +147,34 @@
   {
    "n": 6,
    "title": "The Magical Forest",
-   "status": "planned",
-   "brief": "Friendly forest, never dark or scary. Meet 3 animals by their sounds: owl, squirrel, deer."
+   "status": "made",
+   "brief": "Friendly forest, never dark or scary. Meet 3 animals by their sounds: owl, squirrel, deer.",
+   "file": "videos/zuzu-jugnu-episode-6.mp4",
+   "cover": "covers/zuzu-jugnu-episode-6.jpg",
+   "made": "2026-12-29",
+   "length_seconds": 59.0,
+   "yt_title": "Animal Sounds: Owl, Squirrel, Baby Deer | Zuzu and Jugnu Ep 6 | 3D Cartoon",
+   "yt_title_alternatives": [
+    "Who Says Hoo Hoo? | Forest Animal Sounds for Kids | Zuzu and Jugnu Ep 6",
+    "The Magical Forest | Learn Forest Animals | Zuzu and Jugnu Ep 6",
+    "Guess the Animal Sound! | Owl, Squirrel, Deer | 3D Cartoon for Kids"
+   ],
+   "yt_description": "Guess the animal sounds in this gentle 3D cartoon for kids. Someone is calling in the Magical Forest! Zuzu the baby markhor and Jugnu the firefly listen and meet three new friends: Noori the owl, Pista the squirrel and Boondi the baby deer. Then your child can play the guessing game with them.\n\nChildren learn to listen and to name three forest animals. They also learn that an owl can turn its head almost all the way around, that squirrels hide nuts for the winter, and that a baby deer's white spots help it hide.\n\nFor parents: made for ages 2 to 6. The animal calls are friendly imitations made by computer. On a real walk, please stay with your child, and watch wild animals from a distance without touching or feeding them. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: The Missing Birthday Cake.\n\n#Shorts #KidsCartoon #AnimalSounds #ZuzuAndJugnu",
+   "yt_tags": [
+    "animal sounds for kids",
+    "forest animals",
+    "owl sound",
+    "squirrel for kids",
+    "baby deer",
+    "guess the animal",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep06.md"
   },
   {
    "n": 7,

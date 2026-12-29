@@ -49,9 +49,15 @@ for e in tl['fx']:
         for h in range(1,16):
             fr=h*f0;z+=np.sin(h*ph)*(.9*np.exp(-((fr-1050)/330)**2)+.55*np.exp(-((fr-2300)/480)**2)+.25*np.exp(-((fr-420)/200)**2))
         z*=np.clip(u/.014,0,1)*np.clip((d-u)/.07,0,1)**1.2*(1+.25*np.sin(2*np.pi*62*u));z*=.30/np.abs(z).max();tl.setdefault('_q',[]).append((int(t*R),z))
+    if k in('hoot','kuk','bleat'):   # animal calls for Episode 6, made from sine waves: soft and friendly
+        def call(d,f,harm,am=0,ar=.03,rl=.08):
+            u=np.arange(int(d*R))/R;x=u/d;f0=f(x);ph=2*np.pi*np.cumsum(f0)/R;z=sum(a*np.sin(h*ph) for h,a in harm(f0));z=z*np.clip(u/ar,0,1)*np.clip((d-u)/rl,0,1)**1.3*(1+am*np.sin(2*np.pi*11*u));return z/np.abs(z).max()
+        if k=='hoot':P_=[(0,.30,1.),(.42,.52,1.)];g=lambda d:call(d,lambda x:415+38*np.sin(np.pi*x)-22*x,lambda f0:[(1,1),(2,.20),(3,.06)],0,.06,.16);lv=.20
+        if k=='kuk':P_=[(q,.085,a) for q,a in((0,.8),(.17,1),(.34,.9),(.51,1),(.72,.85))];g=lambda d:call(d,lambda x:880-430*x**.7,lambda f0:[(h,np.exp(-((h*f0-1700)/900)**2)+(.7 if h==1 else 0)) for h in range(1,7)],0,.006,.05);lv=.34
+        if k=='bleat':P_=[(0,.42,.9),(.55,.55,1.)];g=lambda d:call(d,lambda x:500+90*np.sin(np.pi*x**.8)+16*np.sin(2*np.pi*11*x*d),lambda f0:[(h,np.exp(-((h*f0-900)/420)**2)+.45*np.exp(-((h*f0-2100)/500)**2)+(.35 if h==1 else 0)) for h in range(1,8)],.30,.04,.14);lv=.30
+        for q,d,a in P_:tl.setdefault('_q',[]).append((int((t+q)*R),g(d)*a*lv));tl['_c']=1
 f=render(fx.ev,{0:9,1:12,2:13})
 for s,z in tl.get('_',[]):f[s:s+len(z)]+=z[:,None]
-env=np.convolve(np.abs(v),np.ones(6615)/6615,'same');duck=1-.55*np.clip(env*11,0,1)
 def rev(x,g=.22):
     o=x.copy()
     for d,a in((.031,.5),(.047,.42),(.071,.34),(.109,.25),(.163,.17)):
@@ -59,6 +65,7 @@ def rev(x,g=.22):
     return o
 qk=np.zeros(n)
 for s,z in tl.get('_q',[]):k_=min(len(z),n-s);qk[s:s+k_]+=z[:k_]
+env=np.convolve(np.abs(v+qk if tl.get('_c') else v),np.ones(6615)/6615,'same');duck=1-.55*np.clip(env*11,0,1)   # the music goes down under speech and animal calls
 mus/=np.abs(mus).max();f/=max(1e-6,np.abs(f).max())
 o=rev(mus)*.34*duck[:,None]+rev(f)*.26+rev(np.repeat((v+qk)[:,None],2,1),.10);tt=np.arange(n)/R
 if tl.get('amb'):   # soft nature sounds, see amb.py
