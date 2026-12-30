@@ -181,8 +181,34 @@
   {
    "n": 7,
    "title": "The Missing Birthday Cake",
-   "status": "planned",
-   "brief": "The bunny's birthday cake is missing; a trail of crumbs shows the duckling had moved it to keep it safe. Teamwork, no blame."
+   "status": "made",
+   "brief": "The bunny's birthday cake is missing; a trail of crumbs shows the duckling had moved it to keep it safe. Teamwork, no blame.",
+   "file": "videos/zuzu-jugnu-episode-7.mp4",
+   "cover": "covers/zuzu-jugnu-episode-7.jpg",
+   "made": "2026-12-30",
+   "length_seconds": 59.0,
+   "yt_title": "The Missing Birthday Cake | Kids Mystery Story | Zuzu and Jugnu Ep 7",
+   "yt_title_alternatives": [
+    "Who Took the Birthday Cake? | Follow the Clues | Zuzu and Jugnu Ep 7",
+    "Follow the Crumbs! | Birthday Cake Mystery | 3D Cartoon for Kids | Ep 7",
+    "Hot Sun, Cool Shade | The Missing Birthday Cake | Zuzu and Jugnu Ep 7"
+   ],
+   "yt_description": "Follow the clues to find the missing birthday cake in this gentle 3D cartoon for kids. It is Pashmi the bunny's birthday, but her cake is gone! Zuzu the baby markhor and Jugnu the firefly follow the crumbs, look at the footprints and find a kind surprise.\n\nChildren learn to look for clues and to count three candles. They also learn that sunshine can make butter icing melt, that it is cooler in the shade, and that it is kind to tell a friend first when you move something.\n\nFor parents: made for ages 2 to 6. At home, you can feel the difference between a sunny place and a shady place together. The candles in this story have stars and no flames. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: The Mystery of the Singing River.\n\n#Shorts #KidsCartoon #BirthdayCake #ZuzuAndJugnu",
+   "yt_tags": [
+    "birthday cake",
+    "missing birthday cake",
+    "mystery for kids",
+    "follow the clues",
+    "sun and shade for kids",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep07.md"
   },
   {
    "n": 8,
