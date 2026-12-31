@@ -215,8 +215,34 @@
   {
    "n": 8,
    "title": "The Mystery of the Singing River",
-   "status": "planned",
-   "brief": "The river makes music; friends find that stones, reeds and drops each make a sound and play a song together."
+   "status": "made",
+   "brief": "The river makes music; friends find that stones, reeds and drops each make a sound and play a song together.",
+   "file": "videos/zuzu-jugnu-episode-8.mp4",
+   "cover": "covers/zuzu-jugnu-episode-8.jpg",
+   "made": "2026-12-31",
+   "length_seconds": 59.5,
+   "yt_title": "River Sounds for Kids | The Singing River | Zuzu and Jugnu Ep 8 | 3D Cartoon",
+   "yt_title_alternatives": [
+    "How Can a River Sing? | Sound Science for Kids | Zuzu and Jugnu Ep 8",
+    "Tap, Whistle, Plink! | Guess the River Sound | Zuzu and Jugnu Ep 8",
+    "The Mystery of the Singing River | High and Low Sounds | 3D Cartoon for Kids"
+   ],
+   "yt_description": "Discover river sounds in this gentle 3D cartoon for kids. The river is singing! Zuzu the baby markhor, Jugnu the firefly and Pashmi the bunny go to the river bank with Mama Bunny and find three music makers: stones, reeds and water drops. Then they play a little river song together, and your child can clap along.\n\nChildren learn that moving water makes small stones tap together, that a long reed makes a low sound and a short reed makes a high sound, and that a tiny air bubble makes the sound of a falling drop. A short guessing game helps them listen carefully.\n\nFor parents: made for ages 2 to 6. Please stay close to your child near any water. At home, you can listen for high and low sounds together. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: The Great Balloon Adventure.\n\n#Shorts #KidsCartoon #SoundsForKids #ZuzuAndJugnu",
+   "yt_tags": [
+    "river sounds for kids",
+    "sounds for kids",
+    "high and low sounds",
+    "sound science for kids",
+    "guess the sound",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep08.md"
   },
   {
    "n": 9,
