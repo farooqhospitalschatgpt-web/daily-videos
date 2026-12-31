@@ -181,7 +181,9 @@
   {
    "n": 7,
    "title": "The Missing Birthday Cake",
-   "status": "made",
+   "status": "uploaded",
+   "youtube_url": "https://www.youtube.com/watch?v=RGulcEioQbY",
+   "uploaded": "2026-12-31",
    "brief": "The bunny's birthday cake is missing; a trail of crumbs shows the duckling had moved it to keep it safe. Teamwork, no blame.",
    "file": "videos/zuzu-jugnu-episode-7.mp4",
    "cover": "covers/zuzu-jugnu-episode-7.jpg",
