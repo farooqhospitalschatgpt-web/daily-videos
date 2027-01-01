@@ -249,8 +249,34 @@
   {
    "n": 9,
    "title": "The Great Balloon Adventure",
-   "status": "planned",
-   "brief": "Balloons in shapes: circle, square, triangle, star, heart, each a colour."
+   "status": "made",
+   "brief": "Balloons in shapes: circle, square, triangle, star, heart, each a colour.",
+   "file": "videos/zuzu-jugnu-episode-9.mp4",
+   "cover": "covers/zuzu-jugnu-episode-9.jpg",
+   "made": "2027-01-01",
+   "length_seconds": 59.0,
+   "yt_title": "Learn Shapes for Kids | Hot Air Balloon Ride | Zuzu and Jugnu Ep 9 | 3D Cartoon",
+   "yt_title_alternatives": [
+    "Who Is Hiding Behind the Cloud? | Learn 5 Shapes | Zuzu and Jugnu Ep 9",
+    "Circle, Square, Triangle, Star, Heart | The Great Balloon Adventure | Ep 9",
+    "What Makes a Balloon Go Up? | Shapes for Kids | Zuzu and Jugnu Ep 9"
+   ],
+   "yt_description": "Learn shapes for kids on a hot air balloon ride in this gentle 3D cartoon. Zuzu the baby markhor, Jugnu the firefly, Laddu the duckling and Mama Bunny fly over the Magical Meadow and meet five little shape balloons: a red circle, a blue square, a green triangle, a yellow star and a pink heart. Then one of them hides behind a cloud. Can your child guess which one?\n\nChildren practise five shapes and five colours, count the three sides of a triangle, and see that a square has four equal sides. They also learn that warm air rises and lifts a hot air balloon, and that the wind pushes it along.\n\nFor parents: made for ages 2 to 6. After watching, you can look for the same five shapes at home. If you play with toy balloons, please stay with your child and keep broken pieces away. This cartoon is made with computer animation and computer-generated voices.\n\nNext episode: The Big Friendship Celebration.\n\n#Shorts #KidsCartoon #LearnShapes #ZuzuAndJugnu",
+   "yt_tags": [
+    "learn shapes",
+    "shapes for kids",
+    "circle square triangle",
+    "hot air balloon for kids",
+    "colors for kids",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep09.md"
   },
   {
    "n": 10,
