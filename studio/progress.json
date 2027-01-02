@@ -249,7 +249,9 @@
   {
    "n": 9,
    "title": "The Great Balloon Adventure",
-   "status": "made",
+   "status": "uploaded",
+   "youtube_url": "https://www.youtube.com/watch?v=J-wx6GQCd_s",
+   "uploaded": "2027-01-02",
    "brief": "Balloons in shapes: circle, square, triangle, star, heart, each a colour.",
    "file": "videos/zuzu-jugnu-episode-9.mp4",
    "cover": "covers/zuzu-jugnu-episode-9.jpg",
