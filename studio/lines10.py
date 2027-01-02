@@ -1,0 +1,21 @@
+# Z Zuzu, J Jugnu, P Pashmi, D Laddu, O Noori, S Pista, B Boondi. Season finale: a big present, and five friends come to open it together.
+# Recap of the season: counting (1-5), shapes and colours. Nobody opens the present alone; the evening lights are lamps, not flames.
+L=[('Z',"Look! What is inside this big present?"),
+('J',"Let's wait for our friends, and open it together!"),
+('Z',"Can you count our friends with me?"),
+('Z',"One! Here is Pashmi!"),
+('Z',"Two! Here is Laddu!"),
+('Z',"Three! Here is Noori!"),
+('Z',"Four! Here is Pista!"),
+('Z',"Five! Here is Boondi!"),
+('O',"Five friends! Now let's open it together!"),
+('B',"Look! So many shapes and colours!"),
+('S',"Which shape is red?"),
+('D',"The circle is red!"),
+('P',"And what colour is the star?"),
+('B',"The star is yellow!"),
+('Z',"Look! A happy rabbit can jump and twist in the air!"),
+('O',"Good friends share, and help each other."),
+('Z',"And you are our friend too!"),
+('J',"We will see you soon, with new adventures!"),
+('Z',"Bye bye, friends!")]

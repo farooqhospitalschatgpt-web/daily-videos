@@ -283,8 +283,34 @@
   {
    "n": 10,
    "title": "The Big Friendship Celebration",
-   "status": "planned",
-   "brief": "Everyone returns for a party: Zuzu, Jugnu, bunny, duckling, forest friends. Recap counting, colours, shapes. Warm goodbye."
+   "status": "made",
+   "brief": "Everyone returns for a party: Zuzu, Jugnu, bunny, duckling, forest friends. Recap counting, colours, shapes. Warm goodbye.",
+   "file": "videos/zuzu-jugnu-episode-10.mp4",
+   "cover": "covers/zuzu-jugnu-episode-10.jpg",
+   "made": "2027-01-02",
+   "length_seconds": 59.0,
+   "yt_title": "Count to 5, Shapes and Colours | Friendship Party | Zuzu and Jugnu Ep 10 | 3D Cartoon",
+   "yt_title_alternatives": [
+    "What Is Inside the Big Present? | Friendship Story | Zuzu and Jugnu Ep 10",
+    "The Big Friendship Celebration | Learn Shapes and Colours | 3D Cartoon for Kids",
+    "Why Do Happy Rabbits Jump? | Count to 5 | Zuzu and Jugnu Ep 10"
+   ],
+   "yt_description": "Count to 5 and learn shapes and colours at a friendship party in this gentle 3D cartoon for kids. There is a big present in the Magical Meadow! Zuzu the baby markhor and Jugnu the firefly wait for Pashmi, Laddu, Noori, Pista and Boondi, and then the friends open it together. What is inside?\n\nChildren count five friends, find the red circle and name the colour of the star. They also learn that a happy rabbit can jump and twist in the air, and that good friends share and help each other.\n\nFor parents: made for ages 2 to 6. After watching, you can count your family or friends together and look for circles and stars at home. This cartoon is made with computer animation and computer-generated voices.\n\nThis is the last episode of Season 1. New adventures with Zuzu and Jugnu are coming soon.\n\n#Shorts #KidsCartoon #Friendship #ZuzuAndJugnu",
+   "yt_tags": [
+    "count to 5",
+    "shapes and colours",
+    "friendship for kids",
+    "friendship story",
+    "learn colors",
+    "cartoon for kids",
+    "3D cartoon for kids",
+    "preschool learning",
+    "toddler cartoon",
+    "Zuzu and Jugnu"
+   ],
+   "category_id": "1",
+   "playlist_id": "PLOIRr_97p0_A",
+   "facts": "studio/facts/ep10.md"
   }
  ],
  "after_season_1": "Topic Shorts chosen by research, see GUIDE.md part B. Add them here as entries with n continuing from 11."
